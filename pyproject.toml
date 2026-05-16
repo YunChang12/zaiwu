@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zaiwu"
+version = "0.1.0"
+description = "Zaiwu: team infrastructure services, starting with migrated MCP services"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2.0",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+    "ultralytics>=8.1.0",
+    "opencv-python-headless>=4.9.0",
+    "httpx>=0.24.0",
+    "huggingface-hub>=0.20.0",
+    "tomli>=2.0; python_version < '3.11'",
+    "depth-anything-3",
+    "streamsplat",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+sam3d = [
+    "sam3d>=0.1.2",
+    "pycocotools>=2.0",
+    "vtk>=9.6,<10",
+]
+grounding-dino = [
+    "transformers>=4.40.0",
+]
+sam2 = [
+    "SAM-2 @ git+https://github.com/facebookresearch/sam2.git",
+    "pycocotools>=2.0",
+]
+grounded-sam2 = [
+    "pycocotools>=2.0",
+]
+seg2track-sam2 = [
+    "SAM-2 @ git+https://github.com/facebookresearch/sam2.git",
+    "pycocotools>=2.0",
+    "scipy>=1.10.0",
+]
+vggt = [
+    "vggt @ git+https://github.com/facebookresearch/vggt.git",
+]
+gotrack = [
+    "distinctipy>=1.3.4",
+    "faiss-cpu>=1.8.0",
+    "kornia>=0.7.2",
+    "pypng>=0.20220715.0",
+    "trimesh>=4.0.0",
+]
+mesh4d = [
+    "mesh4d",
+    "rembg>=2.0.0",
+    "onnxruntime>=1.16.0",
+]
+hunyuan3d-shapevae = [
+    "hy3dgen @ git+https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git",
+    "trimesh>=4.0.0",
+]
+hunyuan3d-image2mesh = [
+    "trimesh>=4.0.0",
+    "pycocotools>=2.0",
+]
+
+[project.scripts]
+zaiwu-gateway = "zaiwu.transports.http.gateway:main"
+zaiwu-ops = "zaiwu.ops.cli:main"
+zaiwu-mcp-manager = "zaiwu.transports.mcp.mcp_manager:main"
+zaiwu-streamsplat = "zaiwu.services.streamsplat.server:main"
+zaiwu-streamsplat-download = "zaiwu.services.streamsplat.download_model:main"
+zaiwu-depth-anything3 = "zaiwu.services.depth_anything3.server:main"
+zaiwu-depth-anything3-download = "zaiwu.services.depth_anything3.download_model:main"
+zaiwu-unified = "zaiwu.transports.mcp.unified.server:main"
+zaiwu-sam3d = "zaiwu.services.sam3d.server:main"
+zaiwu-sam3 = "zaiwu.services.sam3.server:main"
+zaiwu-grounding-dino = "zaiwu.services.grounding_dino.server:main"
+zaiwu-grounding-dino-download = "zaiwu.services.grounding_dino.download_model:main"
+zaiwu-sam2 = "zaiwu.services.sam2.server:main"
+zaiwu-sam2-download = "zaiwu.services.sam2.download_model:main"
+zaiwu-vggt = "zaiwu.services.vggt.server:main"
+zaiwu-vggt-download = "zaiwu.services.vggt.download_model:main"
+zaiwu-vggt-http = "zaiwu.services.vggt.http_server:main"
+zaiwu-grounding-dino-sam2 = "zaiwu.services.grounding_dino_sam2.server:main"
+zaiwu-seg2track = "zaiwu.services.seg2track_sam2.server:main"
+zaiwu-mv-sam3d = "zaiwu.services.mv_sam3d.server:main"
+zaiwu-gotrack = "zaiwu.services.gotrack.server:main"
+zaiwu-gotrack-download = "zaiwu.services.gotrack.download_model:main"
+zaiwu-wildgs-slam = "zaiwu.services.wildgs_slam.server:main"
+zaiwu-mesh4d = "zaiwu.services.mesh4d.server:main"
+zaiwu-mesh4d-download = "zaiwu.services.mesh4d.download_model:main"
+zaiwu-hunyuan3d-shapevae = "zaiwu.services.hunyuan3d_shapevae.server:main"
+zaiwu-hunyuan3d-shapevae-download = "zaiwu.services.hunyuan3d_shapevae.download_model:main"
+zaiwu-hunyuan3d-image2mesh = "zaiwu.services.hunyuan3d_image2mesh.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

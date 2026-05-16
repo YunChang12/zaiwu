@@ -1,0 +1,111 @@
+# Preferred configuration layout for Zaiwu.
+# Flat legacy tables such as [global] and [depth_anything3] are still read,
+# but service configuration should now live under [services.*].
+
+[models.global]
+root = "~/.zaiwu/models"
+
+[services.global]
+storage_dir = "/tmp/zaiwu/files"
+public_base_url = "http://127.0.0.1:8181"
+max_upload_mb = 500
+file_ttl_hours = 24
+autostart_policy = "manual"
+
+[gateway.global]
+host = "127.0.0.1"
+port = 8181
+artifact_storage_dir = "/tmp/zaiwu/files"
+job_state_dir = "/tmp/zaiwu/jobs"
+worker_run_root = "/tmp/zaiwu/runs"
+worker_run_group = "services"
+worker_refresh_seconds = 5.0
+
+[jobs.global]
+state_dir = "/tmp/zaiwu/jobs"
+max_workers = 4
+
+[registry.global]
+owner = "team-infra"
+
+[ops.global]
+doctor_output = "stdout"
+
+[services.unified]
+host = "127.0.0.1"
+port = 8080
+base_service_port = 19001
+
+[environments.dev.gateway.global]
+port = 8181
+
+[environments.prod.gateway.global]
+port = 80
+
+[services.depth_anything3]
+enabled = true
+device = "cuda"
+# Defaults to <models.root>/depth_anything3/DA3MONO-LARGE if present,
+# otherwise falls back to the HuggingFace model id.
+# Manual by default. Set autostart = true if you really want it to boot with the platform.
+job_state_dir = "/tmp/zaiwu/jobs"
+warm_model = true
+job_poll_interval = 1.0
+job_lease_seconds = 30.0
+
+[services.streamsplat]
+enabled = false
+device = "cuda"
+# Defaults to <models.root>/streamsplat/streamsplat.safetensors
+
+[services.sam3]
+enabled = false
+# Defaults to <models.root>/sam3/sam3.pt
+
+[services.sam3d]
+enabled = false
+# Defaults to <models.root>/sam3d
+
+[services.grounding_dino]
+enabled = false
+# Defaults to <models.root>/grounding_dino/base if present,
+# otherwise falls back to IDEA-Research/grounding-dino-base
+
+[services.sam2]
+enabled = false
+model_cfg = "configs/sam2.1/sam2.1_hiera_l.yaml"
+# Defaults to <models.root>/sam2/large/sam2.1_hiera_large.pt
+
+[services.grounding_dino_sam2]
+enabled = true
+
+[services.seg2track_sam2]
+enabled = false
+
+[services.gotrack]
+enabled = false
+# Defaults:
+#   repo_dir = <models.root>/gotrack/gotrack
+#   checkpoint_path = <models.root>/gotrack/gotrack/gotrack_checkpoint.pt
+
+[services.hunyuan3d_image2mesh]
+enabled = false
+# Defaults to <models.root>/hunyuan3d_image2mesh/Hunyuan3D-2.1 if present,
+# otherwise falls back to tencent/Hunyuan3D-2.1.
+model_subfolder = "hunyuan3d-dit-v2-1"
+device = "cuda"
+torch_dtype = "auto"
+warm_model = false
+
+[services.hunyuan3d_shapevae]
+enabled = false
+device = "cuda"
+model_subfolder = "hunyuan3d-vae-v2-mini-withencoder"
+torch_dtype = "auto"
+use_safetensors = false
+warm_model = false
+job_state_dir = "/tmp/zaiwu/jobs"
+job_poll_interval = 1.0
+job_lease_seconds = 30.0
+# Defaults to <models.root>/hunyuan3d_shapevae/Hunyuan3D-2mini if present,
+# otherwise falls back to tencent/Hunyuan3D-2mini.
